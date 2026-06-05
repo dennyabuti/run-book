@@ -21,3 +21,8 @@ export async function deletePlan(id: string): Promise<void> {
   const db = await getDb();
   await db.delete("plans", id);
 }
+
+export async function clearAllPlans(): Promise<void> {
+  const db = await getDb();
+  await db.clear("plans");
+}

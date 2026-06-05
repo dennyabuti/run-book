@@ -1,12 +1,15 @@
 "use client";
 
 import { FormEvent, useEffect, useState } from "react";
-import { getSettings, setSettings } from "@/lib/db/client";
+import { clearSettings, getSettings, setSettings } from "@/lib/db/client";
+import { clearAllPlans } from "@/lib/repositories/plansRepo";
 import { AppSettings, defaultSettings } from "@/types/domain";
 
 export function SettingsForm() {
   const [settings, setLocalSettings] = useState<AppSettings>(defaultSettings);
   const [feedback, setFeedback] = useState("");
+  const [dangerFeedback, setDangerFeedback] = useState("");
+  const [confirmClearPlans, setConfirmClearPlans] = useState(false);
 
   useEffect(() => {
     getSettings().then((saved) => setLocalSettings(saved));
@@ -16,6 +19,23 @@ export function SettingsForm() {
     event.preventDefault();
     await setSettings(settings);
     setFeedback("Settings saved locally in your browser.");
+  }
+
+  async function handleClearSettings() {
+    await clearSettings();
+    setLocalSettings(defaultSettings);
+    setFeedback("");
+    setDangerFeedback("Settings have been reset to defaults.");
+  }
+
+  async function handleClearAllPlans() {
+    if (!confirmClearPlans) {
+      setConfirmClearPlans(true);
+      return;
+    }
+    await clearAllPlans();
+    setConfirmClearPlans(false);
+    setDangerFeedback("All plans have been permanently deleted.");
   }
 
   return (
@@ -160,6 +180,50 @@ export function SettingsForm() {
         Credentials and provider endpoints are stored only in local browser storage. Use low-privilege and short-lived API tokens.
       </p>
       {feedback ? <p className="text-sm text-emerald-700">{feedback}</p> : null}
+
+      {/* Danger Zone */}
+      <div className="mt-6 rounded-lg border border-rose-200 bg-rose-50 p-4">
+        <h3 className="text-base font-semibold text-rose-700">Danger Zone</h3>
+        <p className="mt-1 text-xs text-rose-600">These actions are irreversible. All data is stored locally in your browser.</p>
+
+        <div className="mt-4 flex flex-col gap-3">
+          {/* Clear settings */}
+          <div className="flex items-center justify-between gap-4 rounded-md border border-rose-200 bg-white px-3 py-2.5">
+            <div>
+              <p className="text-sm font-medium text-slate-800">Reset settings</p>
+              <p className="text-xs text-slate-500">Clears all saved provider credentials and preferences.</p>
+            </div>
+            <button
+              type="button"
+              className="shrink-0 rounded-md border border-rose-300 bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+              onClick={handleClearSettings}
+            >
+              Clear settings
+            </button>
+          </div>
+
+          {/* Clear all plans */}
+          <div className="flex items-center justify-between gap-4 rounded-md border border-rose-200 bg-white px-3 py-2.5">
+            <div>
+              <p className="text-sm font-medium text-slate-800">Delete all plans</p>
+              <p className="text-xs text-slate-500">Permanently removes every saved test plan from this browser.</p>
+            </div>
+            <button
+              type="button"
+              className={`shrink-0 rounded-md border px-3 py-1.5 text-xs font-semibold ${
+                confirmClearPlans
+                  ? "border-rose-600 bg-rose-600 text-white hover:bg-rose-700"
+                  : "border-rose-300 bg-rose-50 text-rose-700 hover:bg-rose-100"
+              }`}
+              onClick={handleClearAllPlans}
+            >
+              {confirmClearPlans ? "Confirm — delete all plans" : "Delete all plans"}
+            </button>
+          </div>
+        </div>
+
+        {dangerFeedback ? <p className="mt-3 text-sm text-rose-700">{dangerFeedback}</p> : null}
+      </div>
     </form>
   );
 }
