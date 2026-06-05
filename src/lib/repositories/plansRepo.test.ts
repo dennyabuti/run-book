@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { deletePlan, getPlan, listPlans, savePlan } from "@/lib/repositories/plansRepo";
+import { clearAllPlans, deletePlan, getPlan, listPlans, savePlan } from "@/lib/repositories/plansRepo";
 import type { TestPlan } from "@/types/domain";
 
 const { getDb } = vi.hoisted(() => ({ getDb: vi.fn() }));
@@ -11,6 +11,7 @@ function makeDb(overrides: Record<string, unknown> = {}) {
     get: vi.fn(),
     put: vi.fn(),
     delete: vi.fn(),
+    clear: vi.fn(),
     ...overrides,
   };
 }
@@ -66,5 +67,14 @@ describe("plansRepo", () => {
     await deletePlan("p1");
 
     expect(db.delete).toHaveBeenCalledWith("plans", "p1");
+  });
+
+  it("clearAllPlans clears the plans store", async () => {
+    const db = makeDb();
+    getDb.mockResolvedValue(db);
+
+    await clearAllPlans();
+
+    expect(db.clear).toHaveBeenCalledWith("plans");
   });
 });
