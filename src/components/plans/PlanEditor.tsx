@@ -779,14 +779,14 @@ export function PlanEditor({ planId }: PlanEditorProps) {
                         ↓
                       </button>
 
-                      {/* Delete case */}
+                      {/* Remove case */}
                       <button
                         type="button"
-                        aria-label="Delete case"
-                        className="text-xs text-rose-400 hover:text-rose-600"
+                        aria-label="Remove case"
+                        className="rounded-md border border-rose-200 bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-600 hover:bg-rose-100 hover:text-rose-700"
                         onClick={() => deleteCase(caseIndex)}
                       >
-                        ✕
+                        Remove
                       </button>
                     </div>
 
