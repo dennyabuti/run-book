@@ -26,3 +26,8 @@ export async function listExecutions(): Promise<ExecutionSession[]> {
   const rows = await db.getAll("executions");
   return rows.sort((a, b) => b.updatedAt.localeCompare(a.updatedAt));
 }
+
+export async function clearAllExecutions(): Promise<void> {
+  const db = await getDb();
+  await db.clear("executions");
+}

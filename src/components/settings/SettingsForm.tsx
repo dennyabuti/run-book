@@ -3,6 +3,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { clearSettings, getSettings, setSettings } from "@/lib/db/client";
 import { clearAllPlans } from "@/lib/repositories/plansRepo";
+import { clearAllExecutions } from "@/lib/repositories/executionsRepo";
 import { AppSettings, defaultSettings } from "@/types/domain";
 
 export function SettingsForm() {
@@ -33,9 +34,9 @@ export function SettingsForm() {
       setConfirmClearPlans(true);
       return;
     }
-    await clearAllPlans();
+    await Promise.all([clearAllPlans(), clearAllExecutions()]);
     setConfirmClearPlans(false);
-    setDangerFeedback("All plans have been permanently deleted.");
+    setDangerFeedback("All plans and execution history have been permanently deleted.");
   }
 
   return (
@@ -206,7 +207,7 @@ export function SettingsForm() {
           <div className="flex items-center justify-between gap-4 rounded-md border border-rose-200 bg-white px-3 py-2.5">
             <div>
               <p className="text-sm font-medium text-slate-800">Delete all plans</p>
-              <p className="text-xs text-slate-500">Permanently removes every saved test plan from this browser.</p>
+              <p className="text-xs text-slate-500">Permanently removes every saved test plan and all execution history from this browser.</p>
             </div>
             <button
               type="button"
