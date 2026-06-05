@@ -556,10 +556,10 @@ export function PlanEditor({ planId }: PlanEditorProps) {
                 <button
                   type="button"
                   aria-label="Detach Jira context"
-                  className="ml-1 rounded-full hover:text-red-600"
+                  className="ml-1 rounded-md border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs font-semibold text-rose-600 hover:bg-rose-100 hover:text-rose-700"
                   onClick={() => updatePlan({ ...plan, jiraContext: null })}
                 >
-                  ✕
+                  Remove
                 </button>
               </div>
             ) : null}
@@ -576,10 +576,10 @@ export function PlanEditor({ planId }: PlanEditorProps) {
                 <button
                   type="button"
                   aria-label="Detach GitHub PR context"
-                  className="ml-1 rounded-full hover:text-red-600"
+                  className="ml-1 rounded-md border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs font-semibold text-rose-600 hover:bg-rose-100 hover:text-rose-700"
                   onClick={() => updatePlan({ ...plan, githubPrContext: null })}
                 >
-                  ✕
+                  Remove
                 </button>
               </div>
             ) : null}
@@ -905,11 +905,11 @@ export function PlanEditor({ planId }: PlanEditorProps) {
                                   </span>
                                   <button
                                     type="button"
-                                    aria-label="Delete step"
-                                    className="text-xs text-rose-400 hover:text-rose-600"
+                                    aria-label="Remove step"
+                                    className="rounded-md border border-rose-200 bg-rose-50 px-2 py-0.5 text-xs font-semibold text-rose-600 hover:bg-rose-100 hover:text-rose-700"
                                     onClick={() => deleteStep(caseIndex, stepIndex)}
                                   >
-                                    ✕
+                                    Remove
                                   </button>
                                 </div>
 
