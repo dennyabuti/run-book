@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  clearAllExecutions,
   getExecution,
   listExecutions,
   listExecutionsByPlan,
@@ -15,6 +16,7 @@ function makeDb(overrides: Record<string, unknown> = {}) {
     getAll: vi.fn(),
     get: vi.fn(),
     put: vi.fn(),
+    clear: vi.fn(),
     transaction: vi.fn(),
     ...overrides,
   };
@@ -83,5 +85,14 @@ describe("executionsRepo", () => {
 
     expect(result.map((r) => r.id)).toEqual(["2", "1"]);
     expect(db.getAll).toHaveBeenCalledWith("executions");
+  });
+
+  it("clearAllExecutions clears the executions store", async () => {
+    const db = makeDb();
+    getDb.mockResolvedValue(db);
+
+    await clearAllExecutions();
+
+    expect(db.clear).toHaveBeenCalledWith("executions");
   });
 });

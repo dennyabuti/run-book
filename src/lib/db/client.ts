@@ -72,3 +72,8 @@ export async function setSettings(settings: AppSettings): Promise<void> {
   const db = await getDb();
   await db.put("settings", settings, "app");
 }
+
+export async function clearSettings(): Promise<void> {
+  const db = await getDb();
+  await db.put("settings", defaultSettings, "app");
+}
